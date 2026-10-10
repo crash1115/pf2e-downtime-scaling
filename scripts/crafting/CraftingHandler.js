@@ -232,6 +232,14 @@ export class CraftingHandler {
         // Calculate Days Til Zero Cost
         const daysToComplete = Math.ceil((price.copperValue - materialsCost.copperValue) / progressPerDay.copperValue);
 
+        // Set Up PF2e Downtime Tracker module integration
+        const downtimeTrackingEnabled = game.modules.get("pf2e-downtime")?.active;
+        let downtimeUnitIsDays = false;
+        if(downtimeTrackingEnabled){
+            downtimeUnitIsDays = game.settings.get("pf2e-downtime", "downtimeUnit").toLowerCase() === "day"
+        }
+        const enableTrackerIntegration = game.settings.get(MODULE, "trackerIntegration") && downtimeUnitIsDays;
+
         // Send Chat Message
         const chatHtml = await foundry.applications.handlebars.renderTemplate('modules/pf2e-downtime-scaling/templates/crafting-card-success.hbs', {
             dos: DEGREE_NAME[dos],
@@ -247,7 +255,7 @@ export class CraftingHandler {
             progressPerDay: progressPerDay.toString(),
             eiPerDay: coinsEiPerDay.toString(),
             days: daysToComplete,
-            trackerIntegration: game.settings.get(MODULE, "trackerIntegration") && game.settings.get("pf2e-downtime", "downtimeUnit").toLowerCase() === "day"
+            trackerIntegration: enableTrackerIntegration
         });
 
         await ChatMessage.create({
