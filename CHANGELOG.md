@@ -1,3 +1,6 @@
+# Version 0.14.6
+- Fix error when crafting using macro
+
 # Version 0.14.5
 - Fix error when crafting an item when PF2e Downtime Tracker was not installed
 

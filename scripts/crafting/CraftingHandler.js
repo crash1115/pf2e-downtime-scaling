@@ -10,7 +10,7 @@ export class CraftingHandler {
         skill: "crafting"
     };
 
-    static async openCraftingDialog(options = this.defaultOptions){
+    static async openCraftingDialog(options = CraftingHandler.defaultCraftingDialogOptions){
         options = {...CraftingHandler.defaultCraftingDialogOptions, ...options};
         const actor = options.actor ? options.actor : (canvas.tokens.controlled[0]?.actor ?? game.user.character);
         if(!actor){
@@ -87,7 +87,7 @@ export class CraftingHandler {
         dos: null
     }
     
-    static async craftItem(craftingData, options = defaultCraftItemOptions){
+    static async craftItem(craftingData, options = CraftingHandler.defaultCraftItemOptions){
         options = {...CraftingHandler.defaultCraftItemOptions, ...options};
         
         if(!craftingData){
