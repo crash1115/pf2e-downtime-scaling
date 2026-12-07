@@ -36,6 +36,7 @@ The GM can control which skills are available in the crafting dialog via the Cra
   - Herbalist Dedication (Nature)
   - Snarecrafter Dedication (Survival if Ranger)
   - Medical Researcher (Medicine)
+
 If I missed a feat, please submit an issue!
 
 <img width="1460" height="762" alt="image" src="https://github.com/user-attachments/assets/173f2f87-3ac3-448f-8fe1-9ebe01a6dcf9" />
