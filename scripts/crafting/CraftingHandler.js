@@ -1,4 +1,4 @@
-import { LEVEL_BASED_DC, RARITY_ADJUSTMENT, PROFICENCIES, EI_TABLE, DEGREE_NAME, CRAFTING_DOS_TEXT, SPELL_CONSUMABLES, TRADITIONS } from "../helpers/constants.js";
+import { LEVEL_BASED_DC, RARITY_ADJUSTMENT, PROFICENCIES, EI_TABLE, DEGREE_NAME, CRAFTING_DOS_TEXT, SPELL_CONSUMABLES, TRADITIONS, CRAFTING_SKILL_GRANTORS } from "../helpers/constants.js";
 import { MODULE } from "../pf2e-downtime-scaling.js";
 
 export class CraftingHandler {
@@ -32,10 +32,32 @@ export class CraftingHandler {
             input: createNumberInput({ integer: true,  min: 0, value: options.qty ?? 1, name: "qty" })
         }));
 
-        const skillOptions = Object.values(actor.skills).filter((s) => s.proficient).map((s) => ({ value: s.slug, label: s.label }));
+        const allowedSkillsSetting = game.settings.get(MODULE, "allowOtherSkills");
+        let skillOptions = [];
+        if(allowedSkillsSetting === "any"){
+            skillOptions = Object.values(actor.skills).filter((s) => s.proficient).map((s) => ({ value: s.slug, label: s.label }));
+        } 
+        if(allowedSkillsSetting === "feat"){
+            CRAFTING_SKILL_GRANTORS.forEach(g => {
+                let missingPrereq = false;
+                g.itemUuids.forEach(p => {
+                    const hasPrereq = actor.items.filter(i => i.sourceId === p).length > 0;
+                    if(!hasPrereq) missingPrereq = true;
+                })
+                if(!missingPrereq) skillOptions.push({value:g.skillSlug, label:CONFIG.PF2E.skills[g.skillSlug].label})
+            });
+        }
+        skillOptions.push({ value: "crafting", label: "Crafting" }); // Always add crafting
+        skillOptions = skillOptions.filter((value, index, self) => // Dedupe options
+            index === self.findIndex((t) => (
+                t.place === value.place && t.value === value.value
+            ))
+        )
+
         content.append(
             createFormGroup({
             label: "Select Skill",
+            localize:true,
             input: createSelectInput({
                 options: skillOptions, name: "skill", value: options.skill ?? null, sort: true }),
             }),

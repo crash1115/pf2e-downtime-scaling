@@ -26,7 +26,17 @@ Gone are the days when you reroll an Earn Income roll, only to be sad when the r
 https://github.com/user-attachments/assets/b58f1391-b6b3-4618-b991-2b1e7147b76e
 
 ## Craft with Other Skills
-Crafting from a PC's sheet or the included macro will provide an option to use a skill other than Crafting. You can select any skill that the character is at least Trained in, including Lore skills. Crafting will always be selected by default, however.
+Crafting from a PC's sheet or the included macro will provide an option to use a skill other than Crafting. By default, you can select either Crafting, or any skill that the character is at least Trained in, including Lore skills.
+
+The GM can control which skills are available in the crafting dialog via the Crafting Skill Selection setting. Options are as follows:
+- Crafting Only: The only option is Crafting.
+- Crafting + Trained Skills: The default behavior as described above.
+- Crafting + Skills from Feats: Options are Crafting, plus skills from any feats the character has that allows them to use skills other than Crafting to craft. Currently supported feats include:
+  - Monster Crafting (Survival)
+  - Herbalist Dedication (Nature)
+  - Snarecrafter Dedication (Survival if Ranger)
+  - Medical Researcher (Medicine)
+If I missed a feat, please submit an issue!
 
 <img width="1460" height="762" alt="image" src="https://github.com/user-attachments/assets/173f2f87-3ac3-448f-8fe1-9ebe01a6dcf9" />
 

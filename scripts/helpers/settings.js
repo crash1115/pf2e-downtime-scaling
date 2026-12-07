@@ -1,6 +1,21 @@
 import { MODULE } from "../pf2e-downtime-scaling.js";
 
 export function registerSettings(){
+
+    game.settings.register(MODULE, "allowOtherSkills", {
+        name: "Crafting Skill Selection",
+        hint: "Controls which skills appear in the dropdown of the Crafting dialog. 'Crafting Only' = Just the Crafting skill. 'Crafting + Trained Skill' = Crafting or any skill that the actor is at least Trained in. 'Crafting + Skills from Feats' = Crafting, and any skills that the actor's feats allow them to use in place of Crafting. See the readme for compatibility information.",
+        scope: "world",
+        config: true,
+        default: "any",
+        type: String,
+        choices: {
+            "crafting": "Crafting Only",
+            "any": "Crafting + Trained Skills",
+            "feat": "Crafting + Skills from Feats"
+        }
+    });
+
     game.settings.register(MODULE, "craftingMultTrained", {
         name: "Crafting Speed Multiplier (Trained)",
         hint: "When Trained in the skill used to craft, the discount earned per day from the Earn Income table will be multiplied by this amount.",

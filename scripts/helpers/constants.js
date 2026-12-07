@@ -73,3 +73,10 @@ export const SPELL_CONSUMABLES = {
 };
 
 export const TRADITIONS = ["arcane", "divine", "occult", "primal"];
+
+export const CRAFTING_SKILL_GRANTORS = [
+    {itemUuids:["Compendium.pf2e.feats-srd.Item.6GO3dtFJnsNnSwWz"], skillSlug:"medicine"}, // Medical Researcher
+    {itemUuids:["Compendium.pf2e.feats-srd.Item.4MUbwilvb9dI0X59", "Compendium.pf2e.classes.Item.Yix76sfxrIlltSTJ"], skillSlug:"survival"}, // Snarecrafter Ded
+    {itemUuids:["Compendium.pf2e.feats-srd.Item.5CRt5Dy9eLv5LpRF"], skillSlug:"nature"}, // Herbalist Ded
+    {itemUuids:["Compendium.pf2e.feats-srd.Item.kajI2r9RmtW5xYL7"], skillSlug:"survival"}, // Monster Crafting
+];

@@ -1,3 +1,6 @@
+# Version 0.14.7
+- Adds a setting that allows the GM to control what skills are available in the skill dropdown for the crafting dialog: crafting only, any skill, or skills based on feat selections that allow alternate skills for crafting.
+
 # Version 0.14.6
 - Fix error when crafting using macro
 
