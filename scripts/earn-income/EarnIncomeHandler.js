@@ -200,6 +200,7 @@ export class EarnIncomeHandler {
     static async payWages(actor, coins){
         const oldCurrency = actor.inventory.coins.toString();
         const owed = new game.pf2e.Coins(coins).normalized();
+        const newTotal = actor.inventory.coins.plus(coins);
         const payment = await actor.inventory.addCurrency(owed);   
         // Right now addCurrency doesn't return anything
         // Look at this again if the issue is resolved: https://github.com/foundryvtt/pf2e/issues/23141
@@ -210,7 +211,14 @@ export class EarnIncomeHandler {
         //     ui.notifications.success(`Payment Complete: ${owed.toString()} given to ${actor.name}.`);
         //     return true;
         // }
-        ui.notifications.warn(`Payment: Check ${actor.name}'s inventory to verify funds were added. Used to have ${oldCurrency}.`, {permanent: true});
+
+        const whisperTargets = game.users.filter(u => actor.testUserPermission(u, CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER)).map( o => o.id);
+        await ChatMessage.create({
+                content: `<p>Adding ${owed.toString()} to ${actor.name}'s inventory.</p><p>They used to have ${oldCurrency}.</p><p>They should now have ${newTotal.toString()}</p>`,
+                flavor: `<b>Earn Income Payment Confirmation</b>`,
+                speaker: ChatMessage.implementation.getSpeaker({ actor }),
+                whisper: whisperTargets
+            });
     }
 
     static async createRerollChatMsg(oldMsgId, newRoll){
